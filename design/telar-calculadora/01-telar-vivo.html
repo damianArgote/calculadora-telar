@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telar vivo · Mariposa Dorada</title>
+<style>
+  :root{
+    --paper:#fbf6ec; --paper-2:#f3ead9; --ink:#2b1d14; --ink-soft:#5e4a3b;
+    --gold:#c8961e; --gold-deep:#7d5a0c; --terra:#a84a24; --line:#e3d6bf; --ok:#2f6b5e;
+    --radius:16px; --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--sans)}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--terra);outline-offset:2px;border-radius:8px}
+  .app{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+  header{padding:14px 16px 8px;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:8px;flex:1}
+  .brand b{font-family:var(--serif);font-size:18px;letter-spacing:.2px}
+  .brand small{display:block;font-size:12px;color:var(--ink-soft)}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .guarda{height:12px;background:var(--gold-deep)}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--paper-2);padding:4px;border-radius:12px;margin:10px 16px 0}
+  .seg button{border:0;background:transparent;border-radius:9px;min-height:44px;cursor:pointer;font-size:14px}
+  .seg button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgb(43 29 20/.18);font-weight:600}
+  .seg small{display:block;font-size:11px;color:var(--ink-soft);font-weight:400}
+  .count{display:flex;align-items:center;gap:6px;margin:8px 16px 0;font-size:14px}
+  .count label{flex:1}
+  .count button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:20px}
+  .count input{width:64px;min-height:44px;border-radius:10px;border:1px solid var(--gold-deep);text-align:center;font:600 18px var(--serif);color:var(--ink);background:#fbf0d4}
+  .count-help{font-size:12px;color:var(--ink-soft);margin:4px 16px 0}
+  .stage{position:relative;margin:6px 8px 0;touch-action:none}
+  svg{display:block;width:100%;height:auto}
+  .handle{cursor:ew-resize}
+  .vhandle{cursor:ns-resize}
+  .handle circle,.vhandle circle{fill:#fff;stroke:var(--gold-deep);stroke-width:2.5}
+  .handle:focus-visible circle,.vhandle:focus-visible circle{stroke:var(--terra);stroke-width:4}
+  .hint{font-size:13px;color:var(--ink-soft);text-align:center;margin:0 16px}
+  .sheet{margin-top:auto;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgb(43 29 20/.12);padding:10px 16px 20px}
+  .grip{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px}
+  .big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:var(--paper);border-radius:14px;padding:10px 12px}
+  .stat span{display:block;font-size:12px;color:var(--ink-soft)}
+  .stat strong{font-family:var(--serif);font-size:28px;line-height:1.1}
+  .stat em{font-style:normal;font-size:13px;color:var(--ink-soft)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+  .waste{display:flex;gap:6px}
+  .waste button{min-height:44px;min-width:56px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .waste button[aria-pressed="true"]{border-color:var(--gold-deep);background:#fbf0d4;font-weight:600}
+  .skeins{display:flex;align-items:center;gap:6px;margin-top:12px;padding:10px 12px;border-radius:14px;background:#fbf0d4}
+  .skeins p{margin:0;font-size:14px}
+  .tip{margin-top:12px;border-left:4px solid var(--gold);padding:8px 12px;background:var(--paper);border-radius:0 12px 12px 0;font-size:14px}
+  .tip b{color:var(--gold-deep)}
+  .cta{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cta button{min-height:48px;border-radius:14px;border:1px solid var(--ink);background:#fff;cursor:pointer;font-weight:600}
+  .cta button.primary{background:var(--ink);color:var(--paper)}
+  @media (prefers-reduced-motion: no-preference){ .stat strong{transition:color .2s} .flash{color:var(--terra)} }
+</style>
+</head>
+<body>
+<div class="app">
+  <svg class="guarda" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+    <defs><pattern id="pampa" width="24" height="12" patternUnits="userSpaceOnUse">
+      <rect width="24" height="12" fill="#7d5a0c"/>
+      <path d="M0 12 L6 6 L0 0 M12 12 L6 6 L12 0 L18 6 L12 12 M24 12 L18 6 L24 0" fill="none" stroke="#c8961e" stroke-width="2"/>
+      <rect x="11" y="5" width="2" height="2" fill="#fbf6ec"/>
+    </pattern></defs>
+    <rect width="120" height="12" fill="url(#pampa)"/>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 17 C10 4 2 6 4 14 C5 19 11 19 17 17 C11 21 7 28 12 30 C16 31 17 24 17 17 C17 24 18 31 22 30 C27 28 23 21 17 17 C23 19 29 19 30 14 C32 6 24 4 17 17Z" fill="#c8961e" stroke="#7d5a0c" stroke-width="1.2"/></svg>
+      <div><b>Mariposa Dorada</b><small>Telar de peine</small></div>
+    </div>
+    <button class="chip" id="proj" aria-haspopup="listbox">Ruana corta ▾</button>
+  </header>
+
+  <div class="seg" role="group" aria-label="Peine">
+    <button data-peine="15" aria-pressed="false">Madera<small>gruesas · de 15</small></button>
+    <button data-peine="30" aria-pressed="true">Estándar<small>medianas · de 30</small></button>
+    <button data-peine="50" aria-pressed="false">Fino<small>finas · de 50</small></button>
+  </div>
+  <div class="count">
+    <label for="dens">Dientes de tu peine en 20 cm</label>
+    <button type="button" id="densMinus" aria-label="Un diente menos">−</button>
+    <input id="dens" type="number" inputmode="numeric" min="5" max="80" step="1" value="30" aria-describedby="densHelp">
+    <button type="button" id="densPlus" aria-label="Un diente más">+</button>
+  </div>
+  <p class="count-help" id="densHelp">Contalos en tu propio peine: el “de 30” no siempre trae 30. El número del peine es solo el punto de partida.</p>
+
+  <div class="stage">
+    <svg id="loom" viewBox="0 0 360 400" role="img" aria-labelledby="loomTitle">
+      <title id="loomTitle">Telar dibujado: arrastrá los extremos del peine para el ancho y el borde inferior para el largo</title>
+      <g id="g"></g>
+    </svg>
+  </div>
+  <p class="hint">Arrastrá ◀ ▶ en el peine para el ancho · el punto de abajo para el largo y los flecos</p>
+
+  <section class="sheet" aria-label="Resultado">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="big" aria-live="polite">
+      <div class="stat"><span>Hebras a cortar</span><strong id="hebras">—</strong><em id="dientes"></em></div>
+      <div class="stat"><span>Largo de cada hebra</span><strong id="largo">—</strong><em id="formula"></em></div>
+    </div>
+    <div class="row">
+      <span style="font-size:14px">Desperdicio</span>
+      <div class="waste" role="group" aria-label="Desperdicio">
+        <button data-w="30" aria-pressed="false">30 cm</button>
+        <button data-w="40" aria-pressed="true">40 cm</button>
+      </div>
+    </div>
+    <div class="skeins" id="skeins"></div>
+    <div class="tip" id="tip"></div>
+    <div class="cta">
+      <button>Guardar trabajo</button>
+      <button class="primary">Empezar a urdir</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const S = { telar:150, ancho:80, largo:120, flecos:20, desp:40, peine:30, mkg:7000, ovillo:100 };
+const NS='http://www.w3.org/2000/svg';
+const g=document.getElementById('g');
+const fmtM = cm => (cm/100).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})+' m';
+
+function calc(){
+  const real = S.ancho + 2;                 // +1 cm por lado (merma de trama)
+  const hebras = Math.round(real * S.peine / 20);
+  const largo = (S.largo + S.flecos + S.desp) * 2; // entra por orificio y sale por ranura
+  const metros = hebras * largo / 100;
+  const gramos = metros / S.mkg * 1000;
+  return {real, hebras, largo, metros, gramos, ovillos: Math.ceil(gramos / S.ovillo)};
+}
+function el(n,a,p=g){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+
+function draw(){
+  g.textContent='';
+  const r=calc(), x0=14, W=332, sc=W/S.telar, cx=x0+W/2;
+  const half=r.real*sc/2, L=cx-half, R=cx+half;
+  const top=24, peineY=78, wovenTop=150;
+  const wovenH = 40 + (S.largo-40)*0.85, wovenBot=Math.min(wovenTop+wovenH, 330);
+  const frBot = wovenBot + 6 + S.flecos*1.6;
+  // rodillos
+  el('rect',{x:4,y:top-10,width:352,height:14,rx:7,fill:'#8b6a4a'});
+  el('text',{x:180,y:top-14,'text-anchor':'middle','font-size':11,fill:'#5e4a3b'},).textContent='rodillo trasero · telar de '+S.telar+' cm';
+  // hebras
+  const n=r.hebras, step=(R-L)/Math.max(n-1,1);
+  for(let i=0;i<n;i++){const x=L+i*step; el('line',{x1:x,y1:top,x2:x,y2:frBot,stroke:i%10===0?'#7d5a0c':'#c8961e','stroke-width':i%10===0?1.2:.8});}
+  // paño tejido
+  el('rect',{x:L,y:wovenTop,width:R-L,height:wovenBot-wovenTop,fill:'#c8961e',opacity:.28});
+  for(let y=wovenTop+4;y<wovenBot;y+=6) el('line',{x1:L,y1:y,x2:R,y2:y,stroke:'#a84a24','stroke-width':.6,opacity:.45});
+  el('text',{x:cx,y:(wovenTop+wovenBot)/2,'text-anchor':'middle','font-size':14,'font-family':'Georgia',fill:'#2b1d14'}).textContent='Paño '+S.largo+' cm';
+  // peine
+  el('rect',{x:x0-6,y:peineY-8,width:W+12,height:16,rx:4,fill:'#fff',stroke:'#5e4a3b'});
+  const teeth=Math.round(S.telar*S.peine/20), ts=W/teeth;
+  for(let i=0;i<=teeth;i+=Math.max(1,Math.round(teeth/90))) el('line',{x1:x0+i*ts,y1:peineY-6,x2:x0+i*ts,y2:peineY+6,stroke:'#bfae95','stroke-width':.7});
+  el('line',{x1:cx,y1:peineY-14,x2:cx,y2:peineY+14,stroke:'#a84a24','stroke-width':2});
+  el('text',{x:cx,y:peineY+28,'text-anchor':'middle','font-size':11,fill:'#a84a24'}).textContent='centro';
+  // flecos
+  el('text',{x:R+6,y:wovenBot+16,'font-size':11,fill:'#5e4a3b'}).textContent='flecos '+S.flecos+' cm';
+  // cota ancho
+  el('text',{x:cx,y:peineY-18,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#2b1d14'}).textContent=S.ancho+' cm  (+1 por lado = '+r.real+')';
+  // handles
+  handle(L,peineY,'izq');handle(R,peineY,'der');
+  vhandle(cx,wovenBot,'largo');vhandle(cx+46,frBot,'flecos');
+  el('rect',{x:4,y:352,width:352,height:14,rx:7,fill:'#8b6a4a'});
+  el('text',{x:180,y:384,'text-anchor':'middle','font-size':11,fill:'#5e4a3b'}).textContent='rodillo delantero';
+  out(r);
+}
+function handle(x,y,side){
+  const h=el('g',{class:'handle',tabindex:0,role:'slider','aria-label':'Ancho del trabajo','aria-valuemin':10,'aria-valuemax':S.telar-2,'aria-valuenow':S.ancho,'aria-valuetext':S.ancho+' centímetros'});
+  el('circle',{cx:x,cy:y,r:13},h);
+  el('text',{x:x,y:y+4,'text-anchor':'middle','font-size':11,fill:'#7d5a0c'},h).textContent=side==='izq'?'◀':'▶';
+  drag(h,(dx)=>{S.ancho=clamp(S.ancho+(side==='izq'?-dx:dx)*2*S.telar/332,10,S.telar-2)},'x');
+  h.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){S.ancho=clamp(S.ancho+d*2,10,S.telar-2);draw();focusSel('.handle')}});
+}
+function vhandle(x,y,what){
+  const h=el('g',{class:'vhandle',tabindex:0,role:'slider','aria-label':what==='largo'?'Largo del paño':'Largo de flecos','aria-valuenow':S[what],'aria-valuetext':S[what]+' centímetros'});
+  el('circle',{cx:x,cy:y,r:11},h);
+  drag(h,(d,dy)=>{ if(what==='largo')S.largo=clamp(S.largo+dy/.85,30,250); else S.flecos=clamp(S.flecos+dy/1.6,0,40)},'y');
+  h.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){S[what]=clamp(S[what]+d*5,0,250);draw();focusSel('.vhandle')}});
+}
+function focusSel(s){const a=[...g.querySelectorAll(s)];a[0]&&a[0].focus()}
+function clamp(v,a,b){return Math.round(Math.min(b,Math.max(a,v)))}
+function drag(h,fn,axis){
+  h.addEventListener('pointerdown',e=>{
+    e.preventDefault(); const svg=document.getElementById('loom'); const k=360/svg.getBoundingClientRect().width;
+    let px=e.clientX,py=e.clientY;
+    const mv=ev=>{fn((ev.clientX-px)*k,(ev.clientY-py)*k);px=ev.clientX;py=ev.clientY;draw()};
+    const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);
+  });
+}
+function syncControls(){
+  document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.w===S.desp));
+  dens.value=S.peine;
+}
+function out(r){
+  syncControls();
+  hebras.textContent=r.hebras; dientes.textContent=Math.round(r.hebras/2)+' dientes a cada lado del centro';
+  largo.textContent=fmtM(r.largo); formula.textContent='('+S.largo+' + '+S.flecos+' + '+S.desp+') × 2';
+  let ic=''; for(let i=0;i<Math.min(r.ovillos,6);i++) ic+='<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#c8961e" stroke="#7d5a0c"/><path d="M5 10 Q14 16 23 9 M4 15 Q14 21 24 14 M7 21 Q14 24 21 20" fill="none" stroke="#7d5a0c"/></svg>';
+  const sobra=r.ovillos*S.ovillo-r.gramos;
+  skeins.innerHTML=ic+'<p><b>'+r.ovillos+' ovillo'+(r.ovillos>1?'s':'')+' de 100 g</b><br>'+Math.round(r.metros)+' m ≈ '+Math.round(r.gramos)+' g de lana 4/7 · te sobran ~'+Math.round(sobra)+' g</p>';
+  tip.innerHTML = S.desp===40
+    ? '<b>SUSYTIP</b> · En piezas grandes o en partes dejá 40 cm: “prefiero que me sobre y no que me falte”.'
+    : '<b>SUSYTIP</b> · Urdí con 4 ovillos juntos: '+Math.ceil(r.hebras/4)+' vueltas en vez de '+r.hebras+'. En el urdidor medí '+fmtM(r.largo/2)+'.';
+}
+document.querySelectorAll('[data-peine]').forEach(b=>b.onclick=()=>{S.peine=+b.dataset.peine;document.querySelectorAll('[data-peine]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.desp=+b.dataset.w;draw()});
+const setDens=v=>{S.peine=clamp(v,5,80);draw()};
+densMinus.onclick=()=>setDens(S.peine-1);
+densPlus.onclick=()=>setDens(S.peine+1);
+dens.addEventListener('change',()=>{const v=parseInt(dens.value,10);setDens(Number.isFinite(v)?v:S.peine)});
+draw();
+</script>
+</body>
+</html>

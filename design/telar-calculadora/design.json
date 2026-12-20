@@ -1,0 +1,7 @@
+{
+  "title": "Calculadora de telar Mariposa Dorada",
+  "brief": "App mobile-first (PWA, Angular) para que Susy D'Ippolito y sus alumnas calculen el material de cada trabajo de telar y tapiz sin desperdiciar; interactiva, no un formulario",
+  "artboards": [
+    { "file": "01-telar-vivo.html", "title": "Telar vivo", "tradeoff": "Manipulación directa del telar dibujado: lo más interactivo y memorable; lo más costoso de construir", "width": 390, "height": 844 }
+  ]
+}
