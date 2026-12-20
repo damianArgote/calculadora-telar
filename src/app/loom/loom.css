@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  touch-action: none;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.roller { fill: #8b6a4a; }
+.note { font-size: 11px; fill: var(--ink-soft); }
+.strand { stroke: var(--gold); stroke-width: 0.8; }
+.strand-mark { stroke: var(--gold-deep); stroke-width: 1.2; }
+.woven { fill: var(--gold); opacity: 0.28; }
+.weft { stroke: var(--terra); stroke-width: 0.6; opacity: 0.45; }
+.woven-label { font: 14px var(--serif); fill: var(--ink); }
+.comb { fill: #fff; stroke: var(--ink-soft); }
+.tooth { stroke: #bfae95; stroke-width: 0.7; }
+.center { stroke: var(--terra); stroke-width: 2; }
+.center-label { font-size: 11px; fill: var(--terra); }
+.width-label { font-size: 13px; font-weight: 700; fill: var(--ink); }
+
+.handle { outline: none; }
+.h-width { cursor: ew-resize; }
+.h-length, .h-fringe { cursor: ns-resize; }
+.handle circle { fill: #fff; stroke: var(--gold-deep); stroke-width: 2.5; }
+.handle text { font-size: 11px; fill: var(--gold-deep); pointer-events: none; }
+.handle:focus-visible circle { stroke: var(--terra); stroke-width: 4; }
