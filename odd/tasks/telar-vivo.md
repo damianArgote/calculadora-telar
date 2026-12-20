@@ -21,14 +21,15 @@ Source of formulas: `docs/01-conocimiento-susy.md`. Design: `design/telar-calcul
 
 | ID | Specs | Route | Commit |
 |---|---|---|---|
-| T0 | — | inline: commit existing docs/design | |
-| T1 | S1 | inline: scaffold Angular 22 + PWA | |
-| T2 | S3 S4 S5 S6 | inline, test-first: `src/app/engine` | |
-| T3 | S2 S5 S6 S7 S8 | inline: telar vivo screen + presets | |
-| T4 | — | inline: README/AGENTS update, close | |
+| T0 | — | inline: commit existing docs/design | 1cf8b77 |
+| T1 | S1 | inline: scaffold Angular 22 + PWA | 18e6b99 |
+| T2 | S3 S4 S5 S6 | inline, test-first: `src/app/engine` | b974520 |
+| T3 | S2 S5 S6 S7 S8 | inline: telar vivo screen + presets | 933d5ab |
+| T4 | — | inline: README/AGENTS update, close | this commit |
 
 ## Log
 
 - L1 (user): "me gusto el diseño implementemos"
 - L2 decisions: scope "Telar vivo + motor + PWA (recomendado)"; comb "Dientes contados en un tramo a elección"; yarn "Editables, con 100 g y 4/7 por defecto".
 - L3 interpretation [CONFIRMAR CON SUSY]: teeth per side = floor(half real width × teeth/span) (teeth that fit), hebras = 2 × per side. Bufanda preset width 20 cm is a starting value [PROPUESTA], not from Susy.
+- L4 evidence: 24 Vitest tests pass (15 engine incl. muestra 40/1,60 m, bufanda 4,50 m, ruana 112/3,60 m/28 vueltas; 9 screen); production build with service worker OK; pointer drag and keyboard checked in browser.

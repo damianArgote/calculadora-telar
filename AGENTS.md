@@ -10,15 +10,17 @@ Leé primero `docs/01-conocimiento-susy.md` y `docs/02-producto-y-diseno.md`.
 - Textos de la interfaz en español rioplatense; código, identificadores y commits en inglés.
 - Stack: Angular moderno (standalone, signals, control flow), `@angular/pwa` e IndexedDB para "Mis trabajos".
 
+Comandos: `npm start`, `npm test`, `npm run build`.
+
 ## Estado al 2026-12-20
 
 - [x] Investigación: fórmulas extraídas de 6 videos (ver `docs/01`).
 - [x] Concepto de producto y 3 direcciones definidas (ver `docs/02`).
 - [x] Artboard `design/telar-calculadora/01-telar-vivo.html` (telar SVG que se arrastra, con resultados en vivo).
-- [ ] Artboards `02-receta-de-susy.html` y `03-mesa-de-taller.html`, agregados a `design.json`.
-- [ ] Abrir el canvas (`gentle_design` con `action: "open"`, slug `telar-calculadora`) y elegir la dirección con la usuaria.
-- [ ] Confirmar con Susy: la densidad real del peine estándar (sus conteos dan ~1,35 dientes/cm, no 1,5), cómo calcula la trama y el peso de un ovillo típico.
-- [ ] Implementación: scaffold de Angular y PWA, motor de cálculo con pruebas y luego la dirección elegida.
+- [x] Dirección elegida: **01 · Telar vivo** (02 y 03 quedan descartadas por ahora).
+- [x] v1 en la rama `feat/telar-vivo` (ver `odd/tasks/telar-vivo.md`): Angular 22 + PWA, motor `src/app/engine/warp.ts` testeado con los tres casos, pantalla del telar con presets, conteo del peine en un tramo a elección y lana editable.
+- [ ] Confirmar con Susy: cómo calcula la trama, el peso de un ovillo típico, y si cuenta los dientes "que entran" por lado redondeando para abajo (así lo interpreta el motor).
+- [ ] Próxima entrega: "Mis trabajos" (IndexedDB), modo urdir (contador de vueltas) y precio.
 
 ## Nota
 
