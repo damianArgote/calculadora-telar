@@ -37,6 +37,8 @@
   .vhandle{cursor:ns-resize}
   .handle circle,.vhandle circle{fill:#fff;stroke:var(--gold-deep);stroke-width:2.5}
   .handle:focus-visible circle,.vhandle:focus-visible circle{stroke:var(--terra);stroke-width:4}
+  /* Invisible hit area: at least 44 px for touch around each handle */
+  .handle circle.hit,.vhandle circle.hit{fill:transparent;stroke:none}
   .hint{font-size:13px;color:var(--ink-soft);text-align:center;margin:0 16px}
   .sheet{margin-top:auto;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgb(43 29 20/.12);padding:10px 16px 20px}
   .grip{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px}
@@ -172,6 +174,7 @@ function draw(){
 }
 function handle(x,y,side){
   const h=el('g',{class:'handle',tabindex:0,role:'slider','aria-label':'Ancho del trabajo','aria-valuemin':10,'aria-valuemax':S.telar-2,'aria-valuenow':S.ancho,'aria-valuetext':S.ancho+' centímetros'});
+  el('circle',{cx:x,cy:y,r:22,class:'hit'},h);
   el('circle',{cx:x,cy:y,r:13},h);
   el('text',{x:x,y:y+4,'text-anchor':'middle','font-size':11,fill:'#7d5a0c'},h).textContent=side==='izq'?'◀':'▶';
   drag(h,(dx)=>{S.ancho=clamp(S.ancho+(side==='izq'?-dx:dx)*2*S.telar/332,10,S.telar-2)},'x');
@@ -179,6 +182,7 @@ function handle(x,y,side){
 }
 function vhandle(x,y,what){
   const h=el('g',{class:'vhandle',tabindex:0,role:'slider','aria-label':what==='largo'?'Largo del paño':'Largo de flecos','aria-valuenow':S[what],'aria-valuetext':S[what]+' centímetros'});
+  el('circle',{cx:x,cy:y,r:22,class:'hit'},h);
   el('circle',{cx:x,cy:y,r:11},h);
   drag(h,(d,dy)=>{ if(what==='largo')S.largo=clamp(S.largo+dy/.85,30,250); else S.flecos=clamp(S.flecos+dy/1.6,0,40)},'y');
   h.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){S[what]=clamp(S[what]+d*5,0,250);draw();focusSel('.vhandle')}});

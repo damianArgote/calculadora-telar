@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "l95guhz9",
+      "file": "01-telar-vivo.html",
+      "selector": "#g > g:nth-of-type(1)",
+      "excerpt": "◀",
+      "comment": "Accessibility advice on #g > g:nth-of-type(1): Touch target under 44 px.\n\"Ancho del trabajo\" is 26 × 26 px; 44 × 44 px is recommended for touch.\nConsider fixing it, keeping the design's tokens.",
+      "createdAt": "2026-12-20T18:28:14.091Z",
+      "status": "resolved",
+      "sentAt": "2026-12-20T18:28:14.114Z",
+      "resolvedAt": "2026-12-20T18:28:29.732Z",
+      "resolution": "Added an invisible 44-unit hit circle to each draggable handle (width, length, fringe); visuals unchanged, ~46 px at 390 px wide."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "01-telar-vivo.html",
+  "handoffs": {
+    "01-telar-vivo.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-20T18:32:11.331Z",
+      "startedAt": "2026-12-20T18:32:17.464Z",
+      "implementedAt": "2026-12-20T18:32:58.657Z",
+      "note": "Handles del telar con área táctil invisible de 44 unidades (51 px medidos), como el artboard.",
+      "previewUrl": "http://localhost:4300/"
+    }
+  }
+}
