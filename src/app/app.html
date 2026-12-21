@@ -96,7 +96,7 @@
       </div>
       <p id="skeins" aria-live="polite">
         <b>{{ yarn().skeins }} {{ yarn().skeins === 1 ? 'ovillo' : 'ovillos' }} de {{ skeinGrams() }} g</b><br />
-        {{ round(warp().totalLengthCm / 100) }} m ≈ {{ round(yarn().grams) }} g · te sobran ~{{ round(yarn().leftoverGrams) }} g
+        {{ round(warp().totalLengthCm / 100) }} m ≈ {{ round(yarn().grams) }} g de lana de {{ thousands(metersPerKg()) }} m/kg · te sobran ~{{ round(yarn().leftoverGrams) }} g
       </p>
     </div>
     <details class="yarn">

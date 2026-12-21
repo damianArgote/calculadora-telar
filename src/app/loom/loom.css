@@ -27,3 +27,5 @@ svg {
 .handle circle { fill: #fff; stroke: var(--gold-deep); stroke-width: 2.5; }
 .handle text { font-size: 11px; fill: var(--gold-deep); pointer-events: none; }
 .handle:focus-visible circle { stroke: var(--terra); stroke-width: 4; }
+/* Invisible hit area: at least 44 px for touch around each handle. */
+.handle circle.hit { fill: transparent; stroke: none; }

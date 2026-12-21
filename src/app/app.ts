@@ -12,6 +12,7 @@ const LOOM_WIDTH_CM = 150;
 const SKEINS_TOGETHER = 4;
 
 const metres = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const integer = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
 
 @Component({
   selector: 'app-root',
@@ -65,6 +66,10 @@ export class App {
 
   protected metres(cm: number): string {
     return `${metres.format(cm / 100)} m`;
+  }
+
+  protected thousands(n: number): string {
+    return integer.format(n);
   }
 
   protected round(n: number): number {

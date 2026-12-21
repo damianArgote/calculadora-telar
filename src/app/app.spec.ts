@@ -93,10 +93,19 @@ describe('App (telar vivo)', () => {
     expect(text('#strand-formula')).toBe('(115 + 40 + 40) × 2');
   });
 
+  it('gives every draggable handle a touch area of at least 44 units', () => {
+    const handles = [...el.querySelectorAll('[role="slider"]')];
+    expect(handles.length).toBe(4);
+    for (const h of handles) {
+      const hit = h.querySelector('circle.hit');
+      expect(Number(hit?.getAttribute('r'))).toBeGreaterThanOrEqual(22);
+    }
+  });
+
   it('shows the skeins to buy with the leftover, from editable yarn data', async () => {
     // 122 strands × 3.60 m = 439 m; at 7000 m/kg = 63 g -> 1 skein of 100 g, 37 g left.
-    expect(text('#skeins')).toBe('1 ovillo de 100 g 439 m ≈ 63 g · te sobran ~37 g');
+    expect(text('#skeins')).toBe('1 ovillo de 100 g 439 m ≈ 63 g de lana de 7.000 m/kg · te sobran ~37 g');
     await setStepper('Gramos por ovillo', '50');
-    expect(text('#skeins')).toBe('2 ovillos de 50 g 439 m ≈ 63 g · te sobran ~37 g');
+    expect(text('#skeins')).toBe('2 ovillos de 50 g 439 m ≈ 63 g de lana de 7.000 m/kg · te sobran ~37 g');
   });
 });

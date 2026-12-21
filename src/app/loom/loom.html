@@ -32,6 +32,7 @@
       [attr.aria-valuetext]="widthCm() + ' centímetros'"
       (pointerdown)="startDrag($event, $any(side))" (pointermove)="moveDrag($event)"
       (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)" (keydown)="onKey($event, 'width')">
+      <circle class="hit" [attr.cx]="side === 'left' ? left() : right()" [attr.cy]="combY" r="22" />
       <circle [attr.cx]="side === 'left' ? left() : right()" [attr.cy]="combY" r="16" />
       <text [attr.x]="side === 'left' ? left() : right()" [attr.y]="combY + 4" text-anchor="middle">{{ side === 'left' ? '◀' : '▶' }}</text>
     </g>
@@ -42,6 +43,7 @@
     [attr.aria-valuetext]="lengthCm() + ' centímetros'"
     (pointerdown)="startDrag($event, 'length')" (pointermove)="moveDrag($event)"
     (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)" (keydown)="onKey($event, 'length')">
+    <circle class="hit" [attr.cx]="centerX" [attr.cy]="wovenBottom()" r="22" />
     <circle [attr.cx]="centerX" [attr.cy]="wovenBottom()" r="14" />
   </g>
 
@@ -50,6 +52,7 @@
     [attr.aria-valuetext]="fringeCm() + ' centímetros'"
     (pointerdown)="startDrag($event, 'fringe')" (pointermove)="moveDrag($event)"
     (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)" (keydown)="onKey($event, 'fringe')">
+    <circle class="hit" [attr.cx]="centerX + 46" [attr.cy]="fringeBottom()" r="22" />
     <circle [attr.cx]="centerX + 46" [attr.cy]="fringeBottom()" r="12" />
   </g>
 
