@@ -1,0 +1,61 @@
+<svg [attr.viewBox]="'0 0 ' + viewW + ' ' + viewH()" role="group" aria-labelledby="loomTitle">
+  <title id="loomTitle">Telar dibujado: arrastrá los extremos del peine para el ancho y los puntos de abajo para el largo y los flecos</title>
+
+  <rect x="4" [attr.y]="topY - 10" width="352" height="14" rx="7" class="roller" />
+  <text x="180" [attr.y]="topY - 14" text-anchor="middle" class="note">rodillo trasero · telar de {{ loomWidthCm() }} cm</text>
+
+  <g aria-hidden="true">
+    @for (s of strandLines(); track $index) {
+      <line [attr.x1]="s.x" [attr.y1]="topY" [attr.x2]="s.x" [attr.y2]="fringeBottom()"
+        [class.strand-mark]="s.mark" class="strand" />
+    }
+    <rect [attr.x]="left()" [attr.y]="wovenTop" [attr.width]="right() - left()" [attr.height]="wovenBottom() - wovenTop" class="woven" />
+    @for (y of weftLines(); track y) {
+      <line [attr.x1]="left()" [attr.y1]="y" [attr.x2]="right()" [attr.y2]="y" class="weft" />
+    }
+    <text [attr.x]="centerX" [attr.y]="(wovenTop + wovenBottom()) / 2" text-anchor="middle" class="woven-label">Paño {{ lengthCm() }} cm</text>
+
+    <rect [attr.x]="loomX - 6" [attr.y]="combY - 8" [attr.width]="loomW + 12" height="16" rx="4" class="comb" />
+    @for (x of combTicks(); track $index) {
+      <line [attr.x1]="x" [attr.y1]="combY - 6" [attr.x2]="x" [attr.y2]="combY + 6" class="tooth" />
+    }
+    <line [attr.x1]="centerX" [attr.y1]="combY - 14" [attr.x2]="centerX" [attr.y2]="combY + 14" class="center" />
+    <text [attr.x]="centerX" [attr.y]="combY + 28" text-anchor="middle" class="center-label">centro</text>
+    <text [attr.x]="centerX" [attr.y]="combY - 18" text-anchor="middle" class="width-label">{{ widthCm() }} cm (+1 por lado = {{ realWidthCm() }})</text>
+    <text [attr.x]="right() + 6" [attr.y]="wovenBottom() + 16" class="note">flecos {{ fringeCm() }} cm</text>
+  </g>
+
+  @for (side of ['left', 'right']; track side) {
+    <g class="handle h-width" tabindex="0" role="slider"
+      [attr.aria-label]="side === 'left' ? 'Ancho del trabajo (borde izquierdo)' : 'Ancho del trabajo (borde derecho)'"
+      [attr.aria-valuemin]="widthMin" [attr.aria-valuemax]="widthMax()" [attr.aria-valuenow]="widthCm()"
+      [attr.aria-valuetext]="widthCm() + ' centímetros'"
+      (pointerdown)="startDrag($event, $any(side))" (pointermove)="moveDrag($event)"
+      (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)" (keydown)="onKey($event, 'width')">
+      <circle class="hit" [attr.cx]="side === 'left' ? left() : right()" [attr.cy]="combY" r="22" />
+      <circle [attr.cx]="side === 'left' ? left() : right()" [attr.cy]="combY" r="16" />
+      <text [attr.x]="side === 'left' ? left() : right()" [attr.y]="combY + 4" text-anchor="middle">{{ side === 'left' ? '◀' : '▶' }}</text>
+    </g>
+  }
+
+  <g class="handle h-length" tabindex="0" role="slider" aria-label="Largo del paño"
+    [attr.aria-valuemin]="lengthMin" [attr.aria-valuemax]="lengthMax" [attr.aria-valuenow]="lengthCm()"
+    [attr.aria-valuetext]="lengthCm() + ' centímetros'"
+    (pointerdown)="startDrag($event, 'length')" (pointermove)="moveDrag($event)"
+    (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)" (keydown)="onKey($event, 'length')">
+    <circle class="hit" [attr.cx]="centerX" [attr.cy]="wovenBottom()" r="22" />
+    <circle [attr.cx]="centerX" [attr.cy]="wovenBottom()" r="14" />
+  </g>
+
+  <g class="handle h-fringe" tabindex="0" role="slider" aria-label="Largo de los flecos"
+    aria-valuemin="0" [attr.aria-valuemax]="fringeMax" [attr.aria-valuenow]="fringeCm()"
+    [attr.aria-valuetext]="fringeCm() + ' centímetros'"
+    (pointerdown)="startDrag($event, 'fringe')" (pointermove)="moveDrag($event)"
+    (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)" (keydown)="onKey($event, 'fringe')">
+    <circle class="hit" [attr.cx]="centerX + 46" [attr.cy]="fringeBottom()" r="22" />
+    <circle [attr.cx]="centerX + 46" [attr.cy]="fringeBottom()" r="12" />
+  </g>
+
+  <rect x="4" [attr.y]="frontRollerY" width="352" height="14" rx="7" class="roller" />
+  <text x="180" [attr.y]="frontRollerY + 32" text-anchor="middle" class="note">rodillo delantero</text>
+</svg>

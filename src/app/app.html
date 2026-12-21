@@ -1,0 +1,118 @@
+<div class="app">
+  <svg class="guarda" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="pampa" width="24" height="12" patternUnits="userSpaceOnUse">
+        <rect width="24" height="12" fill="#7d5a0c" />
+        <path d="M0 12 L6 6 L0 0 M12 12 L6 6 L12 0 L18 6 L12 12 M24 12 L18 6 L24 0" fill="none" stroke="#c8961e" stroke-width="2" />
+        <rect x="11" y="5" width="2" height="2" fill="#fbf6ec" />
+      </pattern>
+    </defs>
+    <rect width="120" height="12" fill="url(#pampa)" />
+  </svg>
+
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M17 17 C10 4 2 6 4 14 C5 19 11 19 17 17 C11 21 7 28 12 30 C16 31 17 24 17 17 C17 24 18 31 22 30 C27 28 23 21 17 17 C23 19 29 19 30 14 C32 6 24 4 17 17Z"
+          fill="#c8961e" stroke="#7d5a0c" stroke-width="1.2" />
+      </svg>
+      <div>
+        <h1>Mariposa Dorada</h1>
+        <small>Telar de peine</small>
+      </div>
+    </div>
+    <label class="visually-hidden" for="project">Trabajo</label>
+    <select id="project" class="chip" [value]="projectId()" (change)="chooseProject($event)">
+      @for (p of projects; track p.id) {
+        <option [value]="p.id" [selected]="p.id === projectId()">{{ p.name }}</option>
+      }
+    </select>
+  </header>
+
+  <main>
+    <div class="seg" role="group" aria-label="Peine">
+      @for (c of combs; track c.kind) {
+        <button type="button" [attr.data-comb]="c.kind" [attr.aria-pressed]="combKind() === c.kind" (click)="chooseComb(c.kind)">
+          {{ c.name }}<small>{{ c.hint }}</small>
+        </button>
+      }
+    </div>
+
+    <fieldset class="count">
+      <legend>Tu peine</legend>
+      <app-stepper label="Dientes que contaste" [(value)]="combTeeth" [min]="1" [max]="999" describedBy="comb-help" />
+      <app-stepper label="en un tramo de" [(value)]="combSpanCm" [min]="1" [max]="loomWidthCm" unit="cm" describedBy="comb-help" />
+      <p class="help" id="comb-help">
+        Contá los dientes de tu propio peine: el “de 30” no siempre trae 30. Susy cuenta 112 dientes en 82 cm.
+      </p>
+    </fieldset>
+
+    <app-loom
+      [loomWidthCm]="loomWidthCm"
+      [realWidthCm]="warp().realWidthCm"
+      [strands]="warp().strands"
+      [combTeeth]="combTeeth()"
+      [combSpanCm]="combSpanCm()"
+      [(widthCm)]="widthCm"
+      [(lengthCm)]="lengthCm"
+      [(fringeCm)]="fringeCm" />
+    <p class="hint">Arrastrá ◀ ▶ en el peine para el ancho · el punto de abajo para el largo y los flecos. También con las flechas del teclado.</p>
+  </main>
+
+  <section class="sheet" aria-labelledby="result-title">
+    <div class="grip" aria-hidden="true"></div>
+    <h2 id="result-title" class="visually-hidden">Resultado</h2>
+    <div class="big" aria-live="polite">
+      <div class="stat">
+        <span>Hebras a cortar</span>
+        <strong id="strands">{{ warp().strands }}</strong>
+        <em id="teeth-per-side">{{ warp().teethPerSide }} dientes a cada lado del centro</em>
+      </div>
+      <div class="stat">
+        <span>Largo de cada hebra</span>
+        <strong id="strand-length">{{ metres(warp().strandLengthCm) }}</strong>
+        <em id="strand-formula">({{ lengthCm() }} + {{ fringeCm() }} + {{ wasteCm() }}) × 2</em>
+      </div>
+    </div>
+    <p class="warper" id="warper">En el urdidor medí {{ metres(warp().warperLengthCm) }}</p>
+
+    <div class="row">
+      <span id="waste-label">Desperdicio</span>
+      <div class="waste" role="group" aria-labelledby="waste-label">
+        @for (w of wasteOptions; track w) {
+          <button type="button" [attr.data-waste]="w" [attr.aria-pressed]="wasteCm() === w" (click)="wasteCm.set(w)">{{ w }} cm</button>
+        }
+      </div>
+    </div>
+
+    <div class="skeins">
+      <div class="icons" aria-hidden="true">
+        @for (i of skeinIcons(); track $index) {
+          <svg width="28" height="28" viewBox="0 0 28 28">
+            <circle cx="14" cy="14" r="12" fill="#c8961e" stroke="#7d5a0c" />
+            <path d="M5 10 Q14 16 23 9 M4 15 Q14 21 24 14 M7 21 Q14 24 21 20" fill="none" stroke="#7d5a0c" />
+          </svg>
+        }
+      </div>
+      <p id="skeins" aria-live="polite">
+        <b>{{ yarn().skeins }} {{ yarn().skeins === 1 ? 'ovillo' : 'ovillos' }} de {{ skeinGrams() }} g</b><br />
+        {{ round(warp().totalLengthCm / 100) }} m ≈ {{ round(yarn().grams) }} g de lana de {{ thousands(metersPerKg()) }} m/kg · te sobran ~{{ round(yarn().leftoverGrams) }} g
+      </p>
+    </div>
+    <details class="yarn">
+      <summary>Tu lana</summary>
+      <app-stepper label="Gramos por ovillo" [(value)]="skeinGrams" [min]="1" [max]="5000" unit="g" />
+      <app-stepper label="Metros por kilo" [(value)]="metersPerKg" [min]="100" [max]="50000" [step]="100" unit="m/kg" describedBy="yarn-help" />
+      <p class="help" id="yarn-help">En la etiqueta, “4/7” quiere decir 4 cabos y 7.000 metros por kilo. Calcula solo la urdimbre, sin la trama.</p>
+    </details>
+
+    <p class="tip">
+      <b>SUSYTIP</b> ·
+      @if (wasteCm() === 40) {
+        En piezas grandes o en partes dejá 40 cm: “prefiero que me sobre y no que me falte”.
+      } @else {
+        Urdí con {{ skeinsTogether }} ovillos juntos: {{ rounds() }} vueltas en vez de {{ warp().strands }}.
+      }
+    </p>
+  </section>
+</div>
